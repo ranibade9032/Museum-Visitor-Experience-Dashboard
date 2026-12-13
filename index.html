@@ -3,205 +3,372 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Museum Insights | Visitor Analytics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museum Visitor Experience Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#10243a;--gold:#d6ad60;--cream:#f5f2eb;--muted:#778596}
-body{font-family:Inter,sans-serif;background:var(--cream);color:var(--navy)}
-header{
- min-height:330px;padding:28px 6%;color:white;
- background:linear-gradient(90deg,#0b1c2eeF,#10243a88),
- url('https://images.unsplash.com/photo-1566127992631-137a642a90f4?w=1600') center/cover;
- display:flex;flex-direction:column;justify-content:space-between
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f3f5fb;color:#20243a}
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+ width:245px;background:linear-gradient(180deg,#171b45,#292b68);
+ color:white;padding:28px 18px;position:fixed;height:100vh;
 }
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:700;letter-spacing:2px}
-nav span{color:var(--gold);font-size:12px;letter-spacing:2px}
-.hero{max-width:700px;padding:35px 0}
-.hero small{color:var(--gold);letter-spacing:4px}
-.hero h1{font:700 clamp(34px,5vw,56px) 'Playfair Display';margin:14px 0}
-.hero p{color:#e0e6ec;line-height:1.8;max-width:590px}
-main{max-width:1450px;margin:auto;padding:35px 5%}
-.section-title{font:700 28px 'Playfair Display'}
-.subtitle{color:var(--muted);font-size:13px;margin:7px 0 22px}
+.logo{font-size:20px;font-weight:700;margin:5px 10px 38px}
+.logo span{color:#ffbd59}
+.menu-title{font-size:11px;color:#a7a9d0;margin:25px 12px 12px;letter-spacing:2px}
+.nav a{
+ display:block;color:#c9cbea;text-decoration:none;padding:13px 14px;
+ border-radius:12px;margin:5px 0;font-size:13px;transition:.3s
+}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,#6865e8,#9384ff);color:white}
+.sidebar-bottom{position:absolute;bottom:25px;left:25px;color:#bfc1e0;font-size:11px}
+
+/* MAIN */
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.topbar h2{font-size:23px;font-weight:700}
+.topbar p{font-size:12px;color:#85899e;margin-top:4px}
+.profile{background:white;padding:10px 16px;border-radius:30px;font-size:12px;box-shadow:0 4px 15px #20243a0d}
+
+/* HERO */
+.hero{
+ min-height:245px;border-radius:23px;padding:35px;color:white;
+ background:linear-gradient(90deg,rgba(19,23,65,.92),rgba(32,32,80,.45)),
+ url('https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1500&q=85');
+ background-size:cover;background-position:center;
+ display:flex;align-items:center;overflow:hidden
+}
+.hero-content{max-width:570px}
+.hero small{color:#ffd18a;letter-spacing:2px;font-size:11px;font-weight:600}
+.hero h1{font-size:32px;line-height:1.3;margin:13px 0}
+.hero p{font-size:13px;color:#e3e5f5;line-height:1.8}
+.hero button{margin-top:20px;border:0;background:#ffbd59;color:#272345;padding:11px 20px;border-radius:25px;font-weight:700;cursor:pointer}
+
+/* SECTION */
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px;gap:12px}
+.section-head h3{font-size:17px}
+.section-head span{font-size:11px;color:#9295a7}
+
+/* KPI */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card,.panel{background:white;border:1px solid #e9e3d8;border-radius:14px;box-shadow:0 5px 20px #10243a0b}
-.card{padding:22px}
-.card label{font-size:12px;color:var(--muted)}
-.card h2{font-size:29px;margin:12px 0 5px;color:#173c5b}
-.card small{font-size:11px;color:#a27b32}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
-select{padding:11px 14px;border:1px solid #d9d4ca;border-radius:8px;background:white;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
-.panel{padding:22px;min-width:0}
-.panel h3{font-size:15px;margin-bottom:6px}
-.panel p{font-size:11px;color:var(--muted);margin-bottom:16px}
-.chart{height:270px;position:relative}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}
-.gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.gallery h4{margin-top:10px;font-size:14px}
-.gallery p{font-size:12px;color:var(--muted);margin-top:5px}
-.note{font-size:11px;color:var(--muted);margin-top:22px;line-height:1.7}
-footer{background:var(--navy);color:#dce4ed;text-align:center;padding:27px;font-size:12px;margin-top:35px}
-@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid,.gallery{grid-template-columns:1fr}header{min-height:300px}}
+.kpi{padding:20px;border-radius:18px;color:white;box-shadow:0 8px 20px #22224412}
+.kpi:nth-child(1){background:linear-gradient(135deg,#655be8,#9388ff)}
+.kpi:nth-child(2){background:linear-gradient(135deg,#13a995,#58d8bd)}
+.kpi:nth-child(3){background:linear-gradient(135deg,#f29a42,#ffc36c)}
+.kpi:nth-child(4){background:linear-gradient(135deg,#e65c91,#fa8cb2)}
+.kpi .icon{font-size:23px}
+.kpi h2{font-size:25px;margin:10px 0 3px}
+.kpi p{font-size:11px;opacity:.9}
+.kpi small{font-size:10px;opacity:.8}
+
+/* CHARTS */
+.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{background:white;padding:21px;border-radius:18px;box-shadow:0 5px 22px #25254a0a;min-width:0}
+.panel h3{font-size:14px;margin-bottom:5px}
+.panel .sub{font-size:10px;color:#999daf;margin-bottom:18px}
+.chart-wrap{height:250px;position:relative}
+.chart-wrap.small{height:220px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+
+/* MUSEUM LIST */
+.museum-list{display:flex;flex-direction:column;gap:13px}
+.museum-row{display:flex;align-items:center;gap:12px}
+.museum-no{width:30px;height:30px;border-radius:9px;background:#eeedff;color:#655be8;display:grid;place-items:center;font-size:11px;font-weight:700}
+.museum-info{flex:1;min-width:0}
+.museum-info strong{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.museum-info small{font-size:10px;color:#999}
+.bar{height:6px;background:#f0f0f7;border-radius:8px;margin-top:6px;overflow:hidden}
+.bar div{height:100%;border-radius:8px;background:linear-gradient(90deg,#6b63e9,#a69dff)}
+.count{font-size:11px;font-weight:600}
+
+/* PHOTO GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-card{height:155px;border-radius:15px;overflow:hidden;position:relative;background:#ddd}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gallery-card:hover img{transform:scale(1.08)}
+.gallery-card div{position:absolute;bottom:0;left:0;right:0;padding:25px 12px 12px;color:white;font-size:12px;font-weight:600;background:linear-gradient(transparent,#101026c9)}
+.footer{text-align:center;color:#a0a2b2;font-size:10px;padding:28px 0 8px}
+
+/* SEARCH */
+.search{border:1px solid #e6e7ef;border-radius:20px;padding:9px 13px;font-family:inherit;font-size:11px;width:190px;outline:none}
+.search:focus{border-color:#7770e9}
+
+@media(max-width:1000px){
+ .sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px);padding:22px}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .sidebar{position:relative;width:100%;height:auto;padding:15px}
+ .logo{margin:3px 8px 12px}
+ .menu-title,.sidebar-bottom{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav a{white-space:nowrap;padding:9px 12px;font-size:11px}
+ .app{display:block}
+ .main{margin:0;width:100%;padding:17px}
+ .topbar h2{font-size:18px}
+ .hero{min-height:230px;padding:24px}
+ .hero h1{font-size:25px}
+ .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+ .kpi{padding:15px}
+ .kpi h2{font-size:20px}
+ .charts,.bottom-grid{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .profile{display:none}
+}
+@media(max-width:390px){
+ .gallery{grid-template-columns:1fr}
+ .search{width:145px}
+}
 </style>
 </head>
+
 <body>
+<div class="app">
 
-<header>
-<nav>
- <div class="logo">MUSEUM INSIGHTS</div>
- <span>DATA ANALYTICS</span>
-</nav>
-<div class="hero">
- <small>DATA • CULTURE • EXPERIENCE</small>
- <h1>Museum Visitor Experience</h1>
- <p>Exploring visitor behaviour, museum admissions,
-waiting times and visitor satisfaction through data analytics.</p>
-</div>
-</header>
+<aside class="sidebar">
+ <div class="logo">🏛️ MUSEUM<span>360</span></div>
+ <div class="menu-title">MAIN MENU</div>
+ <nav class="nav">
+  <a href="#home" class="active">▦ &nbsp; Dashboard</a>
+  <a href="#overview">📊 &nbsp; Analytics</a>
+  <a href="#museums">🏛️ &nbsp; Museums</a>
+  <a href="#gallery">🖼️ &nbsp; Gallery</a>
+ </nav>
+ <div class="menu-title">INFORMATION</div>
+ <nav class="nav">
+  <a href="#insights">💡 &nbsp; Insights</a>
+  <a href="#about">ℹ️ &nbsp; About Project</a>
+ </nav>
+ <div class="sidebar-bottom">Museum Visitor Experience<br>Academic Data Project · 2026</div>
+</aside>
 
-<main>
-<h2 class="section-title">Analytics Overview</h2>
-<p class="subtitle">Key performance indicators from the museum visitor dataset</p>
+<main class="main" id="home">
 
-<section class="kpis">
- <div class="card"><label>Total Admissions</label><h2>600,000</h2><small>Dataset records</small></div>
- <div class="card"><label>Total Museums</label><h2>24</h2><small>Unique museum names</small></div>
- <div class="card"><label>Average Waiting Time</label><h2>15.8 min</h2><small>Valid numeric records</small></div>
- <div class="card"><label>Average Visitor Rating</label><h2>3.96 / 5</h2><small>183,837 valid ratings</small></div>
-</section>
+ <div class="topbar">
+  <div>
+   <h2>Dashboard Overview</h2>
+   <p>Welcome to your museum visitor analytics space.</p>
+  </div>
+  <div class="profile">👩🏻‍💻 &nbsp; Student Dashboard</div>
+ </div>
 
-<div class="toolbar">
- <select id="museumFilter">
-  <option value="all">All Museums</option>
- </select>
- <select id="chartMode">
-  <option value="admissions">Admissions View</option>
- </select>
-</div>
+ <section class="hero">
+  <div class="hero-content">
+   <small>VISITOR EXPERIENCE ANALYTICS</small>
+   <h1>Discover the Story<br>Behind Every Visit.</h1>
+   <p>Explore visitor trends, museum performance, waiting times and visitor satisfaction through data-driven insights.</p>
+   <button onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">Explore Dashboard ↗</button>
+  </div>
+ </section>
 
-<section class="grid">
+ <div class="section-head" id="overview">
+  <h3>📌 Key Performance Indicators</h3>
+  <span>Dataset overview</span>
+ </div>
+
+ <section class="kpis">
+  <div class="kpi">
+   <div class="icon">👥</div>
+   <h2>600,000</h2>
+   <p>Total Admissions</p>
+   <small>Visitor records in dataset</small>
+  </div>
+  <div class="kpi">
+   <div class="icon">🏛️</div>
+   <h2>24</h2>
+   <p>Museums Covered</p>
+   <small>Unique museum names</small>
+  </div>
+  <div class="kpi">
+   <div class="icon">⏱️</div>
+   <h2>15.8 min</h2>
+   <p>Average Waiting Time</p>
+   <small>Valid wait-time records</small>
+  </div>
+  <div class="kpi">
+   <div class="icon">⭐</div>
+   <h2>3.96 / 5</h2>
+   <p>Average Visitor Rating</p>
+   <small>183,837 valid ratings</small>
+  </div>
+ </section>
+
+ <div class="section-head">
+  <h3>📈 Visitor Analytics</h3>
+  <span>2025 overview</span>
+ </div>
+
+ <section class="charts">
+  <div class="panel">
+   <h3>Monthly Visitor Trends</h3>
+   <p class="sub">Number of admissions recorded each month in 2025</p>
+   <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+  </div>
+  <div class="panel">
+   <h3>Visitor Rating Distribution</h3>
+   <p class="sub">Ratings from valid survey responses</p>
+   <div class="chart-wrap small"><canvas id="ratingChart"></canvas></div>
+  </div>
+ </section>
+
+ <section class="bottom-grid" id="insights">
+  <div class="panel">
+   <h3>⏳ Waiting Time Distribution</h3>
+   <p class="sub">Visitor waiting time groups</p>
+   <div class="chart-wrap small"><canvas id="waitChart"></canvas></div>
+  </div>
+  <div class="panel" id="museums">
+   <h3>🏆 Top Museums by Admissions</h3>
+   <p class="sub">Visitor records for the leading museums</p>
+   <div class="museum-list" id="museumList"></div>
+   <input class="search" id="museumSearch" placeholder="🔍 Search museum..." style="margin-top:18px;width:100%">
+  </div>
+ </section>
+
+ <div class="section-head" id="gallery">
+  <h3>🖼️ Explore Museum Spaces</h3>
+  <span>Visual gallery</span>
+ </div>
+
+ <section class="gallery">
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1565060169194-19fabf63012a?auto=format&fit=crop&w=600&q=80" alt="Museum interior">
+   <div>Museum Interiors</div>
+  </div>
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=600&q=80" alt="Art gallery">
+   <div>Art & Exhibitions</div>
+  </div>
+  <div class="gallery-card">
+   <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=80" alt="Art display">
+   <div>Creative Displays</div>
+  </div>
+ </section>
+
+ <div class="section-head" id="about">
+  <h3>💡 About This Project</h3>
+ </div>
  <div class="panel">
-  <h3>Museum-wise Admissions</h3>
-  <p>Top museums by number of admission records</p>
-  <div class="chart"><canvas id="museumChart"></canvas></div>
+  <p style="font-size:12px;line-height:2;color:#73778d">
+   This dashboard presents an exploratory analysis of museum visitor admissions.
+   It highlights visitor volume, monthly trends, waiting times, museum comparisons
+   and visitor ratings. The project uses a dataset containing 600,000 admission
+   records across 24 museums.
+  </p>
+  <p style="font-size:10px;color:#a0a2b2;margin-top:12px">
+   Note: Charts show overall dataset summaries. Rating figures use records with valid ratings.
+   Waiting-time groups are based on valid wait-time records. This is an exploratory analysis,
+   not a live data feed.
+  </p>
  </div>
- <div class="panel">
-  <h3>Monthly Visitor Trends</h3>
-  <p>Monthly admissions during 2025</p>
-  <div class="chart"><canvas id="monthlyChart"></canvas></div>
- </div>
- <div class="panel">
-  <h3>Visitor Rating Distribution</h3>
-  <p>Distribution of valid survey responses</p>
-  <div class="chart"><canvas id="ratingChart"></canvas></div>
- </div>
- <div class="panel">
-  <h3>Waiting Time Distribution</h3>
-  <p>Visitor admissions grouped by waiting time</p>
-  <div class="chart"><canvas id="waitingChart"></canvas></div>
- </div>
- <div class="panel">
-  <h3>City Zone Admissions</h3>
-  <p>Admissions across the main city zones</p>
-  <div class="chart"><canvas id="zoneChart"></canvas></div>
- </div>
- <div class="panel">
-  <h3>Ticket Category Analysis</h3>
-  <p>Admissions by ticket category</p>
-  <div class="chart"><canvas id="ticketChart"></canvas></div>
- </div>
-</section>
 
-<h2 class="section-title" style="margin-top:40px">Museum Highlights</h2>
-<p class="subtitle">Explore art, heritage and visitor experiences</p>
-<section class="gallery">
- <div>
-  <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700" alt="Museum art gallery">
-  <h4>Art & Exhibitions</h4><p>Discover artistic collections and exhibitions.</p>
- </div>
- <div>
-  <img src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=700" alt="Museum interior">
-  <h4>Heritage & History</h4><p>Explore historical and cultural spaces.</p>
- </div>
- <div>
-  <img src="https://images.unsplash.com/photo-1566127992631-137a642a90f4?w=700" alt="Museum">
-  <h4>Museum Experience</h4><p>Understand visitor engagement and experiences.</p>
- </div>
-</section>
-
-<p class="note">
-Data source: UC04 Museum Visitor Experience Unclean 600K CSV.
-Numeric averages use valid values within the assessment's stated ranges.
-Rating average uses valid survey responses only; missing ratings are not treated as zero.
-Museum names and categories may contain inconsistent labels in the original dataset.
-</p>
+ <div class="footer">Designed for UC04 · Museum Visitor Experience Analysis · 2026</div>
 </main>
-
-<footer>
-Museum Visitor Experience Analysis<br><br>
-Designed with HTML, CSS and Chart.js
-</footer>
+</div>
 
 <script>
-Chart.defaults.font.family='Inter';
-Chart.defaults.color='#778596';
+Chart.defaults.font.family = 'Poppins';
+Chart.defaults.color = '#85899e';
 
-const gold='#c69b4c',blue='#234968';
-const museums=[
-["Riverside Science Museum",108756],
-["Old Fort Museum",86138],
-["Children's Exploration Museum",74337],
-["Harbour Discovery Centre",74329],
-["Rail Heritage Gallery",69002],
-["Textile and Craft Museum",68758],
-["Natural History House",51602],
-["City Art Pavilion",40083]
-];
-const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const monthly=[44229,42102,49544,49324,57723,52732,49336,49293,43655,52904,51697,57461];
-const ratings=[10,2291,41370,101245,38921];
-const waiting=[262973,309408,7699,0,0];
-const zones=['North','Central','South','East','West'];
-const zoneValues=[164690,152676,123562,76271,70800];
-const tickets=['Adult','Student','Child','Senior','Free Entry'];
-const ticketValues=[265566,112706,101495,50318,33902];
+const monthlyLabels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthlyValues = [44229,42102,49544,49324,57723,52732,49336,49293,43655,52904,51697,57461];
 
-function makeChart(id,type,labels,data,label,color){
- return new Chart(document.getElementById(id),{
-  type,
-  data:{labels,datasets:[{
-   label,data,backgroundColor:type==='line'?'rgba(198,155,76,.18)':color,
-   borderColor:type==='line'?gold:color,
-   borderWidth:2,borderRadius:5,fill:type==='line',tension:.35
-  }]},
-  options:{responsive:true,maintainAspectRatio:false,
-   plugins:{legend:{display:type==='doughnut'},tooltip:{enabled:true}},
-   scales:type==='doughnut'?{}:{y:{beginAtZero:true,grid:{color:'#edf0f3'}}}
+new Chart(document.getElementById('monthlyChart'),{
+ type:'line',
+ data:{
+  labels:monthlyLabels,
+  datasets:[{
+   label:'Admissions',
+   data:monthlyValues,
+   borderColor:'#7169e8',
+   backgroundColor:'rgba(113,105,232,.13)',
+   fill:true,tension:.4,
+   pointRadius:4,pointBackgroundColor:'#7169e8'
+  }]
+ },
+ options:{
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+   y:{beginAtZero:false,grid:{color:'#f0f1f6'}},
+   x:{grid:{display:false}}
   }
- });
-}
-makeChart('museumChart','bar',museums.map(x=>x[0]),museums.map(x=>x[1]),'Admissions',blue);
-makeChart('monthlyChart','line',months,monthly,'Admissions',gold);
-makeChart('ratingChart','doughnut',['1 Star','2 Stars','3 Stars','4 Stars','5 Stars'],ratings,'Responses',['#9e554d','#d48d58','#e5c879','#668ba4','#244968']);
-makeChart('waitingChart','bar',['0–15 min','16–30 min','31–45 min','46–60 min','60+ min'],waiting,'Admissions',gold);
-makeChart('zoneChart','bar',zones,zoneValues,'Admissions',blue);
-makeChart('ticketChart','doughnut',tickets,ticketValues,'Admissions',['#244968','#c69b4c','#6b91a8','#a77a60','#9ba7a9']);
-
-const filter=document.getElementById('museumFilter');
-museums.forEach(m=>{
- const option=document.createElement('option');
- option.value=m[0];option.textContent=m[0];filter.appendChild(option);
+ }
 });
-filter.addEventListener('change',()=>{
- const selected=filter.value;
- document.querySelector('.section-title').textContent=
- selected==='all'?'Analytics Overview':selected+' — Analytics';
+
+new Chart(document.getElementById('ratingChart'),{
+ type:'doughnut',
+ data:{
+  labels:['1 Star','2 Stars','3 Stars','4 Stars','5 Stars'],
+  datasets:[{
+   data:[10,2291,41370,101245,38921],
+   backgroundColor:['#ef6b78','#f6aa55','#f5d36b','#6bcbb2','#7770e9'],
+   borderWidth:3,borderColor:'#fff'
+  }]
+ },
+ options:{
+  responsive:true,maintainAspectRatio:false,cutout:'65%',
+  plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,font:{size:9}}}}
+ }
+});
+
+new Chart(document.getElementById('waitChart'),{
+ type:'bar',
+ data:{
+  labels:['0–15 min','16–30 min','31–45 min'],
+  datasets:[{
+   label:'Admissions',
+   data:[262973,309408,7699],
+   backgroundColor:['#7770e9','#40c5ad','#ffb65f'],
+   borderRadius:8,barThickness:32
+  }]
+ },
+ options:{
+  indexAxis:'y',responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+   x:{beginAtZero:true,grid:{color:'#f0f1f6'}},
+   y:{grid:{display:false}}
+  }
+ }
+});
+
+const museums=[
+ ['Riverside Science Museum',108756],
+ ['Old Fort Museum',86138],
+ ["Children's Exploration Museum",74337],
+ ['Harbour Discovery Centre',74329],
+ ['Rail Heritage Gallery',69002],
+ ['Textile and Craft Museum',68758],
+ ['Natural History House',51602],
+ ['City Art Pavilion',40083]
+];
+
+function showMuseums(filter=''){
+ const list=document.getElementById('museumList');
+ const filtered=museums.filter(m=>m[0].toLowerCase().includes(filter.toLowerCase()));
+ list.innerHTML=filtered.map((m,i)=>`
+  <div class="museum-row">
+   <div class="museum-no">${i+1}</div>
+   <div class="museum-info">
+    <strong>${m[0]}</strong>
+    <div class="bar"><div style="width:${m[1]/108756*100}%"></div></div>
+   </div>
+   <div class="count">${m[1].toLocaleString('en-IN')}</div>
+  </div>
+ `).join('');
+ if(!filtered.length) list.innerHTML='<p style="font-size:12px;color:#999">No matching museum found.</p>';
+}
+showMuseums();
+
+document.getElementById('museumSearch').addEventListener('input',e=>{
+ showMuseums(e.target.value);
 });
 </script>
 </body>

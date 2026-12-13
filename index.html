@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,184 +7,215 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{--navy:#102a43;--blue:#1d4e89;--sky:#4f8fcf;--pale:#eaf3fb;--bg:#f4f7fb;--white:#fff;--text:#26384c;--muted:#758397}
+:root{--navy:#102a43;--blue:#1d4e89;--sky:#4f8fcf;--gold:#d9a441;--pale:#eaf3fb;--bg:#f4f7fb;--card:#fff;--line:#e0e8f0;--text:#26384c;--head:#102a43;--muted:#6b7a90}
+[data-theme="dark"]{--pale:#1b3656;--bg:#0b1623;--card:#12233a;--line:#223a58;--text:#d5e2f0;--head:#f1f6fc;--muted:#93a7bf;--blue:#4f8fcf}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text)}
-header{background:var(--navy);color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font:700 23px 'Playfair Display';letter-spacing:1px}
-.logo span{display:block;font:500 9px 'DM Sans';letter-spacing:4px;color:#a9d0f5;margin-top:5px}
-nav{display:flex;gap:24px;flex-wrap:wrap}
-nav a{color:#e2edf8;text-decoration:none;font-size:12px}
-nav a:hover{color:#8fc5f4}
-main{max-width:1400px;margin:auto;padding:28px 5%}
-.intro{display:grid;grid-template-columns:1fr 1.1fr;gap:25px;align-items:center;margin-bottom:25px}
-.intro h1{font:700 clamp(32px,4vw,52px) 'Playfair Display';color:var(--navy);line-height:1.12;margin:10px 0}
-.intro p{font-size:13px;line-height:1.8;color:var(--muted)}
-.tag{font-size:10px;letter-spacing:3px;color:var(--sky);font-weight:700}
-.heroimg{height:310px;width:100%;object-fit:cover;border-radius:17px;box-shadow:0 12px 30px #102a4320}
-.button{display:inline-block;background:var(--blue);color:white;padding:11px 18px;border-radius:7px;text-decoration:none;font-size:12px;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:25px 0}
-.stat{background:white;border:1px solid #e0e8f0;padding:19px;border-radius:12px}
-.stat small{font-size:10px;color:var(--muted)}
-.stat strong{display:block;color:var(--navy);font:700 27px 'Playfair Display';margin:8px 0}
-.stat span{font-size:10px;color:var(--sky)}
-.section{margin:38px 0}
-.section h2{font:700 27px 'Playfair Display';color:var(--navy);margin-bottom:7px}
-.desc{font-size:12px;color:var(--muted);margin:0 0 18px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.photo{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #102a4310;transition:.2s}
-.photo:hover{transform:translateY(-4px)}
-.photo img{width:100%;height:220px;object-fit:cover;display:block}
-.photo div{padding:13px 15px}
-.photo h3{font:700 16px 'Playfair Display';color:var(--navy);margin:0 0 6px}
-.photo p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
-.photo small{display:inline-block;color:var(--blue);background:var(--pale);padding:5px 8px;border-radius:15px;margin-bottom:8px;font-size:9px}
-.widephoto{grid-column:span 2}
-.widephoto img{height:280px}
+body{margin:0;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);transition:background .3s,color .3s}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:30}
+header{position:sticky;top:0;z-index:20;background:#102a43ee;backdrop-filter:blur(10px);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font:700 21px 'Playfair Display';letter-spacing:1px}
+.logo span{display:block;font:500 9px 'DM Sans';letter-spacing:4px;color:#a9d0f5;margin-top:4px}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+nav a{color:#e2edf8;text-decoration:none;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{color:#fff;border-color:var(--gold)}
+button{font-family:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:20px;font-size:12px}
+.btn.on{background:#1d4e89;border-color:#1d4e89;color:#fff}
+header .btn{background:transparent;color:#fff;border-color:#ffffff55}
+.hero{position:relative;height:min(78vh,600px);min-height:430px;overflow:hidden;background:#102a43}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s,transform 7s}
+.slide.show{opacity:1;transform:scale(1.07)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#081a2eee,#081a2e66 60%,#081a2e22)}
+.herotext{position:relative;z-index:2;color:#fff;padding:0 6%;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.herotext h1{font:700 clamp(36px,6vw,66px)/1.08 'Playfair Display';margin:14px 0}
+.herotext p{font-size:15px;line-height:1.8;color:#d8e6f5;max-width:560px}
+.tag{font-size:11px;letter-spacing:3px;color:var(--sky);font-weight:700}
+.herotext .tag{color:var(--gold)}
+.cta{display:inline-block;background:var(--gold);color:#102a43;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;margin:10px 10px 0 0}
+.cta.alt{background:transparent;color:#fff;border:1px solid #ffffff88}
+.dots{position:absolute;z-index:3;bottom:70px;right:6%;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff66;padding:0}
+.dots button.on{background:var(--gold);width:28px;border-radius:8px}
+main{max-width:1350px;margin:auto;padding:0 5% 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:-45px 0 25px;position:relative;z-index:5}
+.stat{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:15px;box-shadow:0 12px 30px #0002;transition:.25s}
+.stat:hover{transform:translateY(-6px);border-color:var(--gold)}
+.stat small{font-size:10px;color:var(--muted);letter-spacing:1px}
+.stat strong{display:block;color:var(--head);font:700 30px 'Playfair Display';margin:8px 0}
+.stat span{font-size:11px;color:var(--sky)}
+.section{margin:55px 0;scroll-margin-top:90px}
+.section h2{font:700 30px 'Playfair Display';color:var(--head);margin:8px 0}
+.desc{font-size:13px;color:var(--muted);margin:0 0 18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:16px}
+.photo{position:relative;height:270px;border-radius:15px;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#1d4e89,#102a43);border:0;padding:0;text-align:left;color:#fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo:hover img,.photo:focus-visible img{transform:scale(1.1)}
+.photo div{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,#06121fee)}
+.photo small{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.photo h3{font:700 18px 'Playfair Display';margin:5px 0 0}
+.wide{grid-column:span 2}
+.hide{display:none}
 .charts{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.panel{background:white;border:1px solid #e0e8f0;border-radius:13px;padding:19px}
-.panel h3{font:700 17px 'Playfair Display';color:var(--navy);margin:0 0 5px}
-.panel p{font-size:11px;color:var(--muted);margin:0 0 15px}
-.chartbox{height:260px;position:relative}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}
+.panel h3{font:700 18px 'Playfair Display';color:var(--head);margin:0 0 5px}
+.panel p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.chartbox{height:290px;position:relative}
+input[type=search]{width:100%;padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:10px;font-family:inherit}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.summary div{background:var(--pale);border-radius:12px;padding:13px 16px;font-size:11px;color:var(--muted)}
+.summary b{display:block;font-size:20px;color:var(--head);margin-top:4px}
 .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.finding{background:white;border-radius:12px;padding:18px;border-top:3px solid var(--sky)}
-.finding b{font:700 16px 'Playfair Display';color:var(--navy)}
-.finding p{font-size:12px;line-height:1.7;color:var(--muted)}
-.note{background:#eaf3fb;padding:19px;border-radius:12px;font-size:12px;line-height:1.8;color:#40566d}
-footer{background:var(--navy);color:#d4e3f2;text-align:center;padding:25px;font-size:11px;margin-top:45px}
+.finding{background:var(--card);border-radius:13px;padding:20px;border-top:4px solid var(--gold)}
+.finding b{font:700 17px 'Playfair Display';color:var(--head)}
+.finding p{font-size:13px;line-height:1.7;color:var(--muted)}
+.note{background:var(--pale);padding:20px;border-radius:13px;font-size:13px;line-height:1.8}
+footer{background:#102a43;color:#d4e3f2;text-align:center;padding:28px;font-size:11px;margin-top:45px}
+footer a{color:#a9d0f5}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+#lightbox{position:fixed;inset:0;background:#030a12f2;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:92%;max-height:75vh;border-radius:10px}
+#lightbox p{color:#fff;font:700 18px 'Playfair Display'}
+#lightbox div{display:flex;gap:12px}
+#top{position:fixed;right:18px;bottom:18px;z-index:15;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#102a43;font-size:20px;display:none}
 @media(max-width:850px){
- .intro{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
+ .stats,.gallery{grid-template-columns:repeat(2,1fr)}
  .charts{grid-template-columns:1fr}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .widephoto{grid-column:span 2}
 }
 @media(max-width:550px){
- header{display:block}
- nav{margin-top:18px;gap:15px}
- main{padding:22px 15px}
+ header{position:static}
+ nav{gap:13px}
  .stats{gap:8px}
  .stat{padding:13px}
  .stat strong{font-size:23px}
- .gallery{grid-template-columns:1fr}
- .widephoto{grid-column:span 1}
- .photo img,.widephoto img{height:220px}
- .findings{grid-template-columns:1fr}
+ .gallery,.findings,.summary{grid-template-columns:1fr}
+ .wide{grid-column:span 1}
 }
+.stage{height:420px;perspective:1100px;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 60%,#1d4e89,#081422 70%);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:pan-y;user-select:none}
+.ring{--r:420px;position:relative;width:230px;height:290px;transform-style:preserve-3d}
+.ring figure{position:absolute;inset:0;margin:0;border-radius:14px;overflow:hidden;border:2px solid #d9a441;background:#102a43;box-shadow:0 20px 40px #0008;-webkit-box-reflect:below 8px linear-gradient(transparent 70%,#0004)}
+.ring img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring figcaption{position:absolute;inset:auto 0 0;background:#06121fdd;color:#fff;font-size:12px;padding:9px;text-align:center}
+.stat,.finding,.photo{transform-style:preserve-3d;will-change:transform}
+.stat strong,.photo div{transform:translateZ(30px)}
+@media(max-width:550px){.stage{height:340px}.ring{--r:270px;width:150px;height:200px}}
+@media print{.stage{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media print{header,#top,.tools,.dots,.cta,input{display:none!important}.reveal{opacity:1;transform:none}.panel{break-inside:avoid}}
 </style>
 </head>
 <body>
-
+<div id="progress"></div>
+ 
 <header>
  <div class="logo">MUSEUM INSIGHTS<span>VISITOR EXPERIENCE · 2025</span></div>
  <nav>
   <a href="#home">Home</a>
-  <a href="#gallery">Museum Gallery</a>
+  <a href="#tour">3D Tour</a>
+  <a href="#gallery">Gallery</a>
   <a href="#attendance">Attendance</a>
   <a href="#experience">Experience</a>
   <a href="#findings">Findings</a>
+  <button class="btn" id="theme">🌙 Dark</button>
+  <button class="btn" onclick="window.print()">🖨 Print</button>
  </nav>
 </header>
-
-<main>
-<section class="intro" id="home">
- <div>
+ 
+<section class="hero" id="home">
+ <div id="slides"></div>
+ <div class="herotext">
   <div class="tag">CULTURE · HISTORY · DISCOVERY</div>
   <h1>Explore the World of Museums</h1>
-  <p>Discover beautiful museum architecture, timeless art collections and fascinating exhibitions. This project explores visitor attendance, waiting time, visit duration and feedback during 2025.</p>
-  <a href="#gallery" class="button">Explore Museum Gallery →</a>
+  <p>Beautiful architecture, timeless art and fascinating exhibitions, together with visitor attendance, waiting time, visit duration and feedback for 2025.</p>
+  <div><a href="#gallery" class="cta">Explore Gallery →</a><a href="#attendance" class="cta alt">View Dashboard</a></div>
  </div>
- <img class="heroimg"
- src="https://images.squarespace-cdn.com/content/v1/5bf4b28efcf7fd808913da83/1557718592135-QTQCNGSHDQ2WMBHEF6S7/FRD-AGNSW-TheGrandCourts-1.jpg"
- alt="Grand museum art gallery">
+ <div class="dots" id="dots"></div>
 </section>
-
+ 
+<main>
 <section class="stats">
- <div class="stat"><small>RAW RECORDS</small><strong>600,000</strong><span>Original dataset</span></div>
- <div class="stat"><small>AFTER EXACT DEDUPLICATION</small><strong>592,800</strong><span>7,200 exact duplicate rows removed</span></div>
- <div class="stat"><small>AVERAGE WAIT</small><strong>16.9 min</strong><span>Available numeric values</span></div>
- <div class="stat"><small>AVERAGE RATING</small><strong>3.96 / 5</strong><span>Available numeric ratings</span></div>
+ <div class="stat"><small>RAW RECORDS</small><strong data-count="600000">600,000</strong><span>Original dataset</span></div>
+ <div class="stat"><small>AFTER EXACT DEDUPLICATION</small><strong data-count="592800">592,800</strong><span>7,200 exact duplicate rows removed</span></div>
+ <div class="stat"><small>AVERAGE WAIT</small><strong data-count="16.9" data-dec="1" data-suf=" min">16.9 min</strong><span>Available numeric values</span></div>
+ <div class="stat"><small>AVERAGE RATING</small><strong data-count="3.96" data-dec="2" data-suf=" / 5">3.96 / 5</strong><span>★★★★☆ available ratings</span></div>
 </section>
-
-<section class="section" id="gallery">
+ 
+<section class="section reveal" id="tour">
+ <div class="tag">3D EXPERIENCE</div>
+ <h2>3D Museum Tour</h2>
+ <p class="desc">Drag with mouse or finger to rotate the gallery.</p>
+ <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
+</section>
+ 
+<section class="section reveal" id="gallery">
  <div class="tag">VISUAL COLLECTION</div>
  <h2>Discover Beautiful Museums</h2>
- <p class="desc">A visual collection of grand halls, historic buildings, sculptures and paintings.</p>
-
- <div class="gallery">
-
-  <article class="photo widephoto">
-   <img src="https://images.squarespace-cdn.com/content/v1/5bf4b28efcf7fd808913da83/1557718592135-QTQCNGSHDQ2WMBHEF6S7/FRD-AGNSW-TheGrandCourts-1.jpg" alt="Grand art gallery">
-   <div><small>ART & ARCHITECTURE</small><h3>The Grand Museum Gallery</h3><p>A magnificent exhibition space with framed paintings, sculptures and a beautiful skylight ceiling.</p></div>
-  </article>
-
-  <article class="photo">
-   <img src="https://idei.club/uploads/posts/2021-11/1635880829_4-idei-club-p-russkii-muzei-mikhailovskii-dvorets-vnutri-5.jpg" alt="Historic red gallery">
-   <div><small>HISTORICAL COLLECTION</small><h3>Royal Art Gallery</h3><p>Historic paintings and sculpture displayed in an elegant gallery hall.</p></div>
-  </article>
-
-  <article class="photo">
-   <img src="https://qamarch.com/wp-content/uploads/2022/06/morgan-great-hall_RFP_TAB_Divider_1-scaled.jpg" alt="Museum great hall">
-   <div><small>GRAND HALL</small><h3>Great Hall of Art</h3><p>Beautiful vaulted architecture and a collection of paintings and sculptures.</p></div>
-  </article>
-
-  <article class="photo">
-   <img src="https://tabicoffret.com/assets_c/2019/05/083c6b6b0e58fa922deedb5cc2c07aa7_4-thumb-700x465-117214.jpg" alt="Museum staircase">
-   <div><small>ARCHITECTURE</small><h3>Grand Museum Staircase</h3><p>A historic interior with decorative details and a dramatic staircase.</p></div>
-  </article>
-
-  <article class="photo">
-   <img src="https://www.uniqlo.cn/public/image/L3/ut/2024/museum_project/img/louvre_content03_subcontent01.jpg" alt="Louvre gallery">
-   <div><small>PAINTING COLLECTION</small><h3>Classic Painting Gallery</h3><p>A beautiful gallery corridor lined with framed artworks.</p></div>
-  </article>
-
-  <article class="photo">
-   <img src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blte8e608997286c537/66d020a9c8fdebbbcd1d17f7/Gallery_of_19th-Century_Polish_Art_in_the_Sukiennice_2022_11-MOBILE-HEADER.jpg?auto=webp&crop=smart&fit=crop&quality=60" alt="Polish art gallery">
-   <div><small>ART EXHIBITION</small><h3>European Art Collection</h3><p>Large historical paintings and sculptures in a spacious exhibition hall.</p></div>
-  </article>
-
+ <p class="desc">Filter by category, and click any photo to view it full screen.</p>
+ <div class="tools" id="filters">
+  <button class="btn on" data-f="all">All</button>
+  <button class="btn" data-f="art">Art</button>
+  <button class="btn" data-f="arch">Architecture</button>
+  <button class="btn" data-f="history">History &amp; Science</button>
  </div>
- <p style="font-size:10px;color:#8998a8;margin-top:12px">Photo note: These are illustrative reference photographs of museum spaces, not photographs from the UC04 dataset.</p>
+ <div class="gallery">
+  <button class="photo wide" data-cat="art"><img loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5bf4b28efcf7fd808913da83/1557718592135-QTQCNGSHDQ2WMBHEF6S7/FRD-AGNSW-TheGrandCourts-1.jpg" alt="Grand art gallery"><div><small>ART &amp; ARCHITECTURE</small><h3>The Grand Museum Gallery</h3></div></button>
+  <button class="photo" data-cat="art"><img loading="lazy" src="https://idei.club/uploads/posts/2021-11/1635880829_4-idei-club-p-russkii-muzei-mikhailovskii-dvorets-vnutri-5.jpg" alt="Historic red gallery"><div><small>HISTORICAL COLLECTION</small><h3>Royal Art Gallery</h3></div></button>
+  <button class="photo" data-cat="arch"><img loading="lazy" src="https://qamarch.com/wp-content/uploads/2022/06/morgan-great-hall_RFP_TAB_Divider_1-scaled.jpg" alt="Museum great hall"><div><small>GRAND HALL</small><h3>Great Hall of Art</h3></div></button>
+  <button class="photo" data-cat="arch"><img loading="lazy" src="https://tabicoffret.com/assets_c/2019/05/083c6b6b0e58fa922deedb5cc2c07aa7_4-thumb-700x465-117214.jpg" alt="Museum staircase"><div><small>ARCHITECTURE</small><h3>Grand Museum Staircase</h3></div></button>
+  <button class="photo" data-cat="art"><img loading="lazy" src="https://www.uniqlo.cn/public/image/L3/ut/2024/museum_project/img/louvre_content03_subcontent01.jpg" alt="Louvre gallery"><div><small>PAINTING COLLECTION</small><h3>Classic Painting Gallery</h3></div></button>
+  <button class="photo" data-cat="art"><img loading="lazy" src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blte8e608997286c537/66d020a9c8fdebbbcd1d17f7/Gallery_of_19th-Century_Polish_Art_in_the_Sukiennice_2022_11-MOBILE-HEADER.jpg?auto=webp&crop=smart&fit=crop&quality=60" alt="Polish art gallery"><div><small>ART EXHIBITION</small><h3>European Art Collection</h3></div></button>
+  <button class="photo" data-cat="arch"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Museo_del_Prado_2016_%2825185969599%29.jpg?width=1000" alt="Museo del Prado, Madrid"><div><small>MADRID</small><h3>Museo del Prado</h3></div></button>
+  <button class="photo" data-cat="history"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Natural_History_Museum_Main_Hall%2C_London%2C_UK_-_Diliff.jpg?width=1000" alt="Natural History Museum main hall, London"><div><small>LONDON</small><h3>Natural History Museum</h3></div></button>
+  <button class="photo" data-cat="history"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Natural_History_Museum_HDR.jpg?width=1000" alt="Natural History Museum interior"><div><small>SCIENCE</small><h3>Hall of Discovery</h3></div></button>
+  <button class="photo wide" data-cat="history"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Hall_%28_Jaipur_%29.jpg?width=1400" alt="Albert Hall Museum, Jaipur"><div><small>JAIPUR, INDIA</small><h3>Albert Hall Museum</h3></div></button>
+ </div>
+ <p class="desc" style="margin-top:12px">Photos are illustrative and are not from the UC04 dataset.</p>
 </section>
-
-<section class="section" id="attendance">
+ 
+<section class="section reveal" id="attendance">
  <div class="tag">DATA ANALYSIS</div>
  <h2>Visitor Attendance</h2>
- <p class="desc">Monthly admission records and city-zone distribution.</p>
+ <p class="desc">Monthly records after exact-row deduplication. Choose a quarter and chart type.</p>
+ <div class="tools">
+  <span id="quarters" class="tools" style="margin:0">
+   <button class="btn on" data-q="0">Full Year</button><button class="btn" data-q="1">Q1</button><button class="btn" data-q="2">Q2</button><button class="btn" data-q="3">Q3</button><button class="btn" data-q="4">Q4</button>
+  </span>
+  <button class="btn" id="type">📊 Bar view</button>
+  <button class="btn" id="csv">⬇ Download CSV</button>
+ </div>
+ <div class="summary">
+  <div>Records in selection<b id="sTotal">–</b></div>
+  <div>Busiest month<b id="sMax">–</b></div>
+  <div>Quietest month<b id="sMin">–</b></div>
+ </div>
  <div class="charts">
-  <div class="panel">
-   <h3>Monthly Admissions</h3>
-   <p>Monthly records in 2025 after exact-row deduplication.</p>
-   <div class="chartbox"><canvas id="monthly"></canvas></div>
-  </div>
-  <div class="panel">
-   <h3>City Zone Distribution</h3>
-   <p>Main exact-label categories only.</p>
-   <div class="chartbox"><canvas id="zones"></canvas></div>
-  </div>
+  <div class="panel"><h3>Monthly Admissions</h3><p>2025 trend</p><div class="chartbox"><canvas id="monthly"></canvas></div></div>
+  <div class="panel"><h3>City Zone Distribution</h3><p>Main exact-label categories only (full year).</p><div class="chartbox"><canvas id="zones"></canvas></div></div>
  </div>
 </section>
-
-<section class="section" id="experience">
+ 
+<section class="section reveal" id="experience">
  <div class="tag">VISITOR INSIGHTS</div>
  <h2>Visitor Experience</h2>
- <p class="desc">A descriptive view of visitor ratings and museum admission patterns.</p>
+ <p class="desc">Museum admissions and visitor ratings (full year).</p>
  <div class="charts">
   <div class="panel">
-   <h3>Museum Admission Comparison</h3>
-   <p>Top exact museum-name labels.</p>
+   <h3>Museum Admission Comparison</h3><p>Top exact museum-name labels.</p>
+   <input type="search" id="search" placeholder="Search museum…" aria-label="Search museum">
    <div class="chartbox"><canvas id="museums"></canvas></div>
   </div>
   <div class="panel">
    <h3>Rating Distribution</h3>
-   <p>Rating counts from the initial data summary; verify against final notebook output.</p>
+   <p>183,837 ratings shown (about 31% of 592,800 records). From the initial data summary; verify against final notebook output.</p>
    <div class="chartbox"><canvas id="ratings"></canvas></div>
   </div>
  </div>
 </section>
-
-<section class="section" id="findings">
+ 
+<section class="section reveal" id="findings">
  <div class="tag">PROJECT SUMMARY</div>
  <h2>Key Findings</h2>
  <div class="findings">
@@ -194,60 +224,140 @@ footer{background:var(--navy);color:#d4e3f2;text-align:center;padding:25px;font-
   <div class="finding"><b>03 · Visitor Feedback</b><p>The average available rating is approximately 3.96 out of 5. Blank ratings are missing values, not zero.</p></div>
  </div>
 </section>
-
-<section class="section">
- <h2>Data Notes & Limitations</h2>
- <div class="note">
-  This dashboard is an additional visual showcase. The UC04 core submission still requires the reproducible EDA notebook and a short findings page or slide. The 592,800 figure reflects removal of exact duplicate rows only; it is not a final cleaned dataset. Repeated admission IDs, missing values, impossible ranges, and inconsistent museum/city labels require separate inspection. Zero ticket prices and zero café spend can be valid values. Gallery photographs are illustrative and are not linked to individual visitor records. Chart category totals may exclude unstandardised label variants.
- </div>
+ 
+<section class="section reveal">
+ <h2>Data Notes &amp; Limitations</h2>
+ <div class="note">This dashboard is an additional visual showcase. The UC04 core submission still requires the reproducible EDA notebook and a short findings page or slide. The 592,800 figure reflects removal of exact duplicate rows only; it is not a final cleaned dataset. Repeated admission IDs, missing values, impossible ranges, and inconsistent museum/city labels require separate inspection. Zero ticket prices and zero café spend can be valid values. Gallery photographs are illustrative and are not linked to individual visitor records. Chart category totals may exclude unstandardised label variants.</div>
 </section>
 </main>
-
-<footer> MUSEUM VISITOR EXPERIENCE · UC04 PYTHON EDA PROJECT · 2025 </footer>
-
+ 
+<footer>MUSEUM VISITOR EXPERIENCE · UC04 PYTHON EDA PROJECT · 2025<br><br>Prado, London and Jaipur photos via <a href="https://commons.wikimedia.org">Wikimedia Commons</a> (see each file page for author and licence)</footer>
+ 
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <img alt=""><p></p>
+ <div><button class="btn" id="prev">← Prev</button><button class="btn" id="close">✕ Close</button><button class="btn" id="next">Next →</button></div>
+</div>
+<button id="top" aria-label="Back to top">↑</button>
+ 
 <script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ 
+/* hero slideshow */
+const heroImgs=[0,9,7,6].map(i=>$$('.photo img')[i].src);
+heroImgs.forEach((src,i)=>{
+ const s=document.createElement('div');s.className='slide';s.style.backgroundImage=`url("${src}")`;$('#slides').appendChild(s);
+ const d=document.createElement('button');d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>show(i);$('#dots').appendChild(d);
+});
+let cur=0,timer;
+function show(i){cur=i;$$('.slide').forEach((s,n)=>s.classList.toggle('show',n===i));$$('#dots button').forEach((d,n)=>d.classList.toggle('on',n===i));clearInterval(timer);timer=setInterval(()=>show((cur+1)%heroImgs.length),5000)}
+show(0);
+ 
+/* counters */
+$$('[data-count]').forEach(el=>{
+ const end=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';let start;
+ function step(t){start??=t;const p=Math.min((t-start)/1500,1);el.textContent=(end*(1-(1-p)**3)).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step);
+});
+ 
+/* scroll effects */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05});
+$$('.reveal').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ $('#progress').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%';
+ $('#top').style.display=h.scrollTop>600?'block':'none';
+ let id='home';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<150)id=s.id});
+ $$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
+});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+ 
+/* gallery filter and lightbox */
+$$('.photo img').forEach(i=>i.onerror=()=>i.style.visibility='hidden');
+$$('#filters button').forEach(b=>b.onclick=()=>{
+ $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.photo').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f));
+});
+let list=[],pos=0;
+function view(i){pos=(i+list.length)%list.length;const p=list[pos];$('#lightbox img').src=p.querySelector('img').src;$('#lightbox img').alt=p.querySelector('img').alt;$('#lightbox p').textContent=p.querySelector('h3').textContent;$('#lightbox').classList.add('open')}
+const shut=()=>$('#lightbox').classList.remove('open');
+$$('.photo').forEach(p=>p.onclick=()=>{list=$$('.photo:not(.hide)');view(list.indexOf(p))});
+$('#prev').onclick=()=>view(pos-1);$('#next').onclick=()=>view(pos+1);$('#close').onclick=shut;
+$('#lightbox').onclick=e=>{if(e.target.id==='lightbox')shut()};
+addEventListener('keydown',e=>{if(!$('#lightbox').classList.contains('open'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')view(pos-1);if(e.key==='ArrowRight')view(pos+1)});
+ 
+/* 3D ring */
+const shots=$$('.photo');
+shots.forEach((p,i)=>{
+ const f=document.createElement('figure'),im=p.querySelector('img').cloneNode(),c=document.createElement('figcaption');
+ im.loading='eager';im.onerror=()=>im.style.visibility='hidden';c.textContent=p.querySelector('h3').textContent;f.append(im,c);
+ f.style.transform=`rotateY(${i*360/shots.length}deg) translateZ(var(--r))`;$('#ring').appendChild(f);
+});
+let angle=0,dragX=null;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function spin(){if(dragX===null&&!calm)angle+=.15;$('#ring').style.transform=`translateZ(calc(var(--r) * -1)) rotateY(${angle}deg)`;requestAnimationFrame(spin)})();
+$('#stage').onpointerdown=e=>{dragX=e.clientX;$('#stage').setPointerCapture(e.pointerId)};
+$('#stage').onpointermove=e=>{if(dragX!==null){angle+=(e.clientX-dragX)*.3;dragX=e.clientX}};
+$('#stage').onpointerup=$('#stage').onpointercancel=()=>dragX=null;
+ 
+/* 3D tilt */
+if(!calm)$$('.stat,.finding,.photo').forEach(el=>{
+ el.onpointermove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-y*12}deg) rotateY(${x*12}deg) scale(1.03)`};
+ el.onpointerleave=()=>el.style.transform='';
+});
+ 
+/* data */
 const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const defaults={responsive:true,maintainAspectRatio:false};
-
-new Chart(document.getElementById('monthly'),{
- type:'line',
- data:{labels:months,datasets:[{
-  label:'Admissions',
-  data:[43691,41625,48941,48705,57033,52095,48692,48703,43139,52274,51108,56794],
-  borderColor:'#1d4e89',
-  backgroundColor:'#4f8fcf30',
-  fill:true,tension:.35,pointRadius:4
- }]},
- options:{...defaults,scales:{y:{beginAtZero:false},x:{grid:{display:false}}}}
-});
-
-new Chart(document.getElementById('zones'),{
- type:'doughnut',
- data:{
-  labels:['North','Central','South','East','West'],
-  datasets:[{data:[162689,150825,122093,75353,69984],
-  backgroundColor:['#102a43','#1d4e89','#4f8fcf','#8bb7df','#c4d9ec'],borderWidth:2,borderColor:'#fff'}]
- },
- options:{...defaults,cutout:'65%'}
-});
-
-new Chart(document.getElementById('museums'),{
- type:'bar',
- data:{
-  labels:['Riverside Science','Old Fort','Children’s Exploration','Harbour Discovery','Rail Heritage','Textile & Craft','Natural History','City Art'],
-  datasets:[{label:'Admissions',data:[109981,85092,73439,73433,69809,67950,52217,39607],backgroundColor:'#3f78ad',borderRadius:5}]
- },
- options:{...defaults,indexAxis:'y',plugins:{legend:{display:false}}}
-});
-
-new Chart(document.getElementById('ratings'),{
- type:'bar',
- data:{
-  labels:['1 star','2 stars','3 stars','4 stars','5 stars'],
-  datasets:[{label:'Ratings',data:[10,2291,41370,101245,38921],backgroundColor:'#4f8fcf',borderRadius:5}]
- },
- options:{...defaults,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}
-});
+const admissions=[43691,41625,48941,48705,57033,52095,48692,48703,43139,52274,51108,56794];
+const museumData=[['Riverside Science',109981],['Old Fort',85092],['Children’s Exploration',73439],['Harbour Discovery',73433],['Rail Heritage',69809],['Textile & Craft',67950],['Natural History',52217],['City Art',39607]];
+let quarter=0,charts={};
+const range=()=>quarter?[(quarter-1)*3,quarter*3]:[0,12];
+ 
+function summary(){
+ const [a,b]=range(),d=admissions.slice(a,b),m=months.slice(a,b),f=n=>n.toLocaleString('en-US');
+ const hi=Math.max(...d),lo=Math.min(...d);
+ $('#sTotal').textContent=f(d.reduce((x,y)=>x+y,0));
+ $('#sMax').textContent=m[d.indexOf(hi)]+' · '+f(hi);
+ $('#sMin').textContent=m[d.indexOf(lo)]+' · '+f(lo);
+ if(charts.monthly){charts.monthly.data.labels=m;charts.monthly.data.datasets[0].data=d;charts.monthly.update()}
+}
+$$('#quarters button').forEach(b=>b.onclick=()=>{quarter=+b.dataset.q;$$('#quarters button').forEach(x=>x.classList.toggle('on',x===b));summary()});
+$('#csv').onclick=()=>{
+ const [a,b]=range(),csv='Month,Admissions\n'+months.slice(a,b).map((m,i)=>m+','+admissions[a+i]).join('\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));link.download='monthly_admissions_2025.csv';link.click();
+};
+ 
+/* charts */
+function monthlyChart(type){
+ charts.monthly?.destroy();
+ charts.monthly=new Chart($('#monthly'),{type,data:{labels:months,datasets:[{label:'Admissions',data:admissions,borderColor:'#4f8fcf',backgroundColor:type==='line'?'#4f8fcf33':'#4f8fcf',fill:true,tension:.35,pointRadius:4,pointBackgroundColor:'#d9a441',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:type==='bar'},x:{grid:{display:false}}}}});
+ summary();
+}
+if(window.Chart){
+ const base={responsive:true,maintainAspectRatio:false};
+ monthlyChart('line');
+ charts.zones=new Chart($('#zones'),{type:'doughnut',data:{labels:['North','Central','South','East','West'],datasets:[{data:[162689,150825,122093,75353,69984],backgroundColor:['#1d4e89','#4f8fcf','#8bb7df','#d9a441','#c4d9ec'],borderWidth:2,hoverOffset:12}]},options:{...base,cutout:'62%',plugins:{legend:{position:'bottom'}}}});
+ charts.museums=new Chart($('#museums'),{type:'bar',data:{labels:museumData.map(x=>x[0]),datasets:[{label:'Admissions',data:museumData.map(x=>x[1]),backgroundColor:'#4f8fcf',hoverBackgroundColor:'#d9a441',borderRadius:5}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}});
+ charts.ratings=new Chart($('#ratings'),{type:'bar',data:{labels:['1 star','2 stars','3 stars','4 stars','5 stars'],datasets:[{label:'Ratings',data:[10,2291,41370,101245,38921],backgroundColor:['#c4d9ec','#8bb7df','#4f8fcf','#1d4e89','#d9a441'],borderRadius:6}]},options:{...base,plugins:{legend:{display:false}}}});
+}else summary();
+ 
+$('#type').onclick=()=>{if(!window.Chart)return;const next=charts.monthly.config.type==='line'?'bar':'line';monthlyChart(next);$('#type').textContent=next==='line'?'📊 Bar view':'📈 Line view'};
+$('#search').oninput=e=>{
+ if(!charts.museums)return;
+ const d=museumData.filter(x=>x[0].toLowerCase().includes(e.target.value.trim().toLowerCase()));
+ charts.museums.data.labels=d.map(x=>x[0]);charts.museums.data.datasets[0].data=d.map(x=>x[1]);charts.museums.update();
+};
+ 
+/* dark mode */
+function theme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('#theme').textContent=dark?'☀ Light':'🌙 Dark';
+ if(window.Chart){Chart.defaults.color=dark?'#93a7bf':'#666';Chart.defaults.borderColor=dark?'#223a58':'#e5e5e5';Object.values(charts).forEach(c=>c.update())}
+ try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
+}
+$('#theme').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+if(saved==='dark')theme(true);
 </script>
 </body>
 </html>
+ 
